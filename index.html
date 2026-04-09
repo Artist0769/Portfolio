@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CURATOR | High-End Editorial Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#393939",
+                        "primary": "#adc6ff",
+                        "surface-container-highest": "#353535",
+                        "on-error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "on-surface": "#e2e2e2",
+                        "primary-container": "#4b8eff",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ef6719",
+                        "on-secondary": "#082f65",
+                        "on-primary-container": "#00285c",
+                        "surface-variant": "#353535",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "error": "#ffb4ab",
+                        "outline": "#8b90a0",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-tint": "#adc6ff",
+                        "outline-variant": "#414755",
+                        "on-primary-fixed": "#001a41",
+                        "surface": "#131313",
+                        "on-surface-variant": "#c1c6d7",
+                        "inverse-primary": "#005bc1",
+                        "on-secondary-fixed-variant": "#26467d",
+                        "background": "#131313",
+                        "inverse-surface": "#e2e2e2",
+                        "on-secondary-fixed": "#001a41",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-dim": "#131313",
+                        "on-tertiary": "#571e00",
+                        "on-tertiary-container": "#4c1a00",
+                        "secondary": "#adc6ff",
+                        "tertiary": "#ffb595",
+                        "on-primary": "#002e69",
+                        "surface-container": "#1f1f1f",
+                        "surface-container-low": "#1b1b1b",
+                        "inverse-on-surface": "#303030",
+                        "on-primary-fixed-variant": "#004493",
+                        "secondary-container": "#26467d",
+                        "on-secondary-container": "#98b5f3",
+                        "tertiary-fixed": "#ffdbcc",
+                        "primary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-background": "#e2e2e2",
+                        "on-error": "#690005",
+                        "secondary-fixed": "#d8e2ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { scroll-behavior: smooth; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .luminous-glow { filter: blur(120px); opacity: 0.15; }
+        
+        /* Light Theme Adjustments */
+        .dark body { background-color: #131313; color: #e2e2e2; }
+        body:not(.dark) { background-color: #f8fafc; color: #0f172a; }
+        body:not(.dark) .glass-card { border: 1px solid rgba(0, 0, 0, 0.05); background-color: rgba(255, 255, 255, 0.7); }
+        body:not(.dark) .text-on-surface { color: #0f172a; }
+        body:not(.dark) .text-on-surface-variant { color: #475569; }
+        body:not(.dark) .bg-surface-container-lowest { background-color: #ffffff; }
+        body:not(.dark) .bg-surface-container-low { background-color: #f1f5f9; }
+        body:not(.dark) .bg-surface { background-color: #ffffff; }
+        body:not(.dark) .text-neutral-400 { color: #64748b; }
+        body:not(.dark) .text-neutral-100 { color: #0f172a; }
+        body:not(.dark) .bg-neutral-900\/40 { background-color: rgba(255, 255, 255, 0.8); }
+        body:not(.dark) .bg-neutral-950 { background-color: #f1f5f9; border-top: 1px solid #e2e8f0; }
+        body:not(.dark) .text-neutral-500 { color: #64748b; }
+        body:not(.dark) .text-neutral-200 { color: #0f172a; }
+        body:not(.dark) .bg-surface-container-high\/40 { background-color: rgba(255, 255, 255, 0.8); }
+        body:not(.dark) input, body:not(.dark) textarea { border-color: #e2e8f0; color: #0f172a; }
+        body:not(.dark) input::placeholder, body:not(.dark) textarea::placeholder { color: #94a3b8; }
+        
+        .success-message { display: none; }
+        .form-submitted .success-message { display: block; }
+        .form-submitted form { display: none; }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-container selection:text-on-primary-container transition-colors duration-500">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-neutral-900/40 backdrop-blur-xl shadow-[0_20px_60px_-15px_rgba(0,122,255,0.05)]">
+<div class="flex justify-between items-center px-6 md:px-12 py-4 md:py-6 max-w-screen-2xl mx-auto">
+<a class="text-xl font-bold tracking-tighter text-neutral-100 uppercase font-headline" href="#hero">CURATOR</a>
+<div class="hidden md:flex gap-12 items-center">
+<a class="font-manrope tracking-tight text-sm uppercase transition-all duration-300 ease-out hover:opacity-80 text-blue-400 font-bold border-b border-blue-500/50 pb-1" href="#hero">Home</a>
+<a class="font-manrope tracking-tight text-sm uppercase transition-all duration-300 ease-out hover:opacity-80 text-neutral-400 hover:text-neutral-100 dark:hover:text-neutral-100" href="#projects">Projects</a>
+<a class="font-manrope tracking-tight text-sm uppercase transition-all duration-300 ease-out hover:opacity-80 text-neutral-400 hover:text-neutral-100 dark:hover:text-neutral-100" href="#about">About</a>
+<a class="font-manrope tracking-tight text-sm uppercase transition-all duration-300 ease-out hover:opacity-80 text-neutral-400 hover:text-neutral-100 dark:hover:text-neutral-100" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-4">
+<button aria-label="Toggle dark mode" class="p-2 rounded-full hover:bg-neutral-500/20 transition-colors" id="theme-toggle">
+<span class="material-symbols-outlined dark:hidden" data-icon="dark_mode">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block" data-icon="light_mode">light_mode</span>
+</button>
+<a class="hidden sm:block px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-manrope tracking-tight text-sm uppercase transition-all duration-300 ease-out hover:brightness-110 active:scale-95 font-bold" href="#contact">
+                Let's Talk
+            </a>
+</div>
+</div>
+</nav>
+<main class="relative overflow-hidden">
+<!-- Ambient Background Light -->
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary luminous-glow rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary-container luminous-glow rounded-full pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="min-h-screen flex flex-col justify-center px-6 md:px-12 max-w-screen-2xl mx-auto pt-24" id="hero">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+<div class="md:col-span-10 lg:col-span-8">
+<span class="inline-block px-4 py-1 rounded-full bg-surface-container-high text-primary text-xs font-bold tracking-widest uppercase mb-8">Creative Portfolio 2024</span>
+<h1 class="font-headline text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-tighter leading-[0.9] text-on-surface mb-10">
+                    CRAFTING DIGITAL <span class="text-transparent bg-clip-text bg-gradient-to-br from-primary to-primary-container">ELEGANCE</span>
+</h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-2xl font-light leading-relaxed mb-12">
+                    I specialize in building high-end digital experiences that bridge the gap between technical precision and editorial storytelling.
+                </p>
+<div class="flex flex-wrap gap-4 sm:gap-6">
+<a class="px-8 sm:px-10 py-4 sm:py-5 rounded-full bg-primary-container text-on-primary-container font-headline font-bold uppercase tracking-widest hover:shadow-[0_0_40px_-5px_rgba(75,142,255,0.4)] transition-all duration-300 active:scale-95 flex items-center justify-center" href="#projects">
+                        View Work
+                    </a>
+<a class="px-8 sm:px-10 py-4 sm:py-5 rounded-full border border-outline-variant text-on-surface font-headline font-bold uppercase tracking-widest hover:bg-surface-container-high transition-all duration-300 active:scale-95 flex items-center justify-center" href="#contact">
+                        Get In Touch
+                    </a>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-32 bg-surface-container-lowest px-6 md:px-12" id="about">
+<div class="max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16 items-start">
+<div class="md:col-span-4">
+<h2 class="font-headline text-sm font-black tracking-[0.3em] uppercase text-primary mb-4">The Curator</h2>
+<div class="h-1 w-12 bg-primary"></div>
+</div>
+<div class="md:col-span-8">
+<p class="font-headline text-2xl sm:text-3xl md:text-5xl font-light leading-tight text-on-surface mb-12">
+                        Design is not just what it looks like and feels like. Design is <span class="font-bold italic">how it works</span> within the ecosystem of the brand.
+                    </p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+<p class="text-on-surface-variant font-body leading-loose">
+                            My approach is rooted in minimalism and functional beauty. I believe every pixel should serve a purpose, and every interaction should feel effortless. With over a decade of experience in premium digital spaces, I help brands articulate their vision through code and light.
+                        </p>
+<p class="text-on-surface-variant font-body leading-loose">
+                            I don't follow trends; I build systems. My workflow integrates editorial typography with modern web technologies, ensuring your portfolio doesn't just display work—it tells a story.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Projects Section (Bento Grid) -->
+<section class="py-32 px-6 md:px-12 max-w-screen-2xl mx-auto" id="projects">
+<div class="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div>
+<h2 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface">SELECTED WORKS</h2>
+<p class="text-primary font-label tracking-widest uppercase mt-4">Exploring visual narratives through interaction</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Project 1 -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl glass-card bg-surface-container-highest/50 h-[400px] md:h-[600px]">
+<img alt="" class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out" data-alt="abstract 3d architectural shapes in deep blue and black with sharp cinematic lighting and misty background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0YJuOFcoKOChZ-av94WQJz8eDvn_tDVgc6jWetAtCqD1WSwwhLSzqbbgDIgz8MrdtautrjWAHqVT5ZxrlkevvFxKMPqgxlaCOTybODVw5BU7P4KhrPEuGX_FQXQwOtTvZDBB73T6S5FPE-Bder7K-4TV06k8o7gJvNxf641rqSD5Rw0vl9ESyCSIJYwNQuKZiVqzmUm3R8CsRkCjUR3VP5GTjhyaPvSg6yL2URlN4y8GKdQ2dyRe87Kz3wczrlnNhZjfkXG0c8MQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent opacity-80 transition-opacity group-hover:opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-8 md:p-12 w-full">
+<span class="text-xs font-bold tracking-widest text-primary uppercase mb-4 block">Visual Identity • 2024</span>
+<h3 class="font-headline text-3xl md:text-4xl font-bold text-on-surface mb-6">LUMINA ARCHITECTURE</h3>
+<button class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest group/btn transition-colors hover:text-primary" onclick="window.location.href='#contact'">
+                        View Project 
+                        <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Project 2 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl glass-card bg-surface-container-highest/50 h-[400px] md:h-[600px]">
+<img alt="" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out" data-alt="extreme close up of vintage computer hardware and circuit boards with neon blue reflections and dark shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtPX9INfKEmDlx2jIcIWNTM9jPlFHxB-RqQOq_aezJKVdzzUjO1AwfOzJeKTmTf2nEoZKzvopdwRdlAsdWU1-4L7v4BEV8fcC-w-aDT2QXYw-itBYT2rIHbdfnGHTbiollaVc7aGLBNbUaSB5NNqK-Kq-XFrylkuErnU-w-xzp6MXcCEjUq-XBNb3Gbt6SgVSmSZla2p3mQl8IpK5lV5y__41dx0VKuaLRVYoIQ0a4z7ynZ9k2NuUaaQh23BeTnsEOIsZrEQ35Mtc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8 md:p-10 w-full">
+<span class="text-xs font-bold tracking-widest text-primary uppercase mb-4 block">Platform Design</span>
+<h3 class="font-headline text-2xl md:text-3xl font-bold text-on-surface mb-6">CORE OS</h3>
+<button class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest group/btn transition-colors hover:text-primary" onclick="window.location.href='#contact'">
+                        View Project 
+                        <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Project 3 -->
+<div class="md:col-span-4 group relative overflow-hidden rounded-xl glass-card bg-surface-container-highest/50 h-[400px] md:h-[500px]">
+<img alt="" class="absolute inset-0 w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out" data-alt="minimalist 3d render of flowing liquid metal spheres with high contrast studio lighting on black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqzoTLRFI0Rs2pLwtl2TV8q0LiW-VgRnpgEiKRoI_9-mV1uBeyOj2AOl0XjBkGYnX8vmkqff3n2y50U6CexUQyEYTGKjtDx7ChW49RDtCDgywHyw-_a4x_QL_5fiJ8dxHpNYDd5MLMlynlzADscSxrbcd4UP71ulhpc2MsiyLTyimvqo8QVX-MTS28Rjy6YDc9ZLtkAGpZAWOcP8Dp5pkZpqHiYvsgexuBhj4DlnMZ-SX0_PQUzmR14xhgBcj7XWZRTpndW9VcUGA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8 md:p-10 w-full">
+<span class="text-xs font-bold tracking-widest text-primary uppercase mb-4 block">E-Commerce</span>
+<h3 class="font-headline text-2xl md:text-3xl font-bold text-on-surface mb-6">ONYX GOODS</h3>
+<button class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest group/btn transition-colors hover:text-primary" onclick="window.location.href='#contact'">
+                        View Project 
+                        <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Project 4 -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-xl glass-card bg-surface-container-highest/50 h-[400px] md:h-[500px]">
+<img alt="" class="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out" data-alt="vibrant blue and purple glowing mesh gradients flowing smoothly like silk with grain texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAe32KkkCUrC0maDe_YiSRVlABO2xoTRsG-KW--d2ALnraeF9bcN3VJ4t8hXvtWs6w1xVhvCN8aLFO8tjXSMUBUKw0NHLzUceI7DhFPiUZoWwkIeWyQc1-OJnN_Z72kR_SVQW6KunBxAHMZWh2RyUaH7bXnlSzoNXQbBVaTE4KeUcVUGclaiaZZMwL490ko1nwMNH-126kxhtN6yvn3KAxAxlG-FPbDuZShyAceDup93grnqNMYwYOBKNyqdCoaNZjoBCIv7tbBvu4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/20 to-transparent opacity-80"></div>
+<div class="absolute bottom-0 left-0 p-8 md:p-12 w-full">
+<span class="text-xs font-bold tracking-widest text-primary uppercase mb-4 block">Product Strategy • 2023</span>
+<h3 class="font-headline text-3xl md:text-4xl font-bold text-on-surface mb-6">NEBULA AI</h3>
+<button class="flex items-center gap-4 text-sm font-bold uppercase tracking-widest group/btn transition-colors hover:text-primary" onclick="window.location.href='#contact'">
+                        View Project 
+                        <span class="material-symbols-outlined transition-transform group-hover/btn:translate-x-2" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Skills Section -->
+<section class="py-32 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto px-6 md:px-12">
+<div class="text-center mb-24">
+<h2 class="font-headline text-sm font-black tracking-[0.4em] uppercase text-primary mb-6">Technology Stack</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto font-light">Leveraging modern tools to build future-proof digital environments.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-outline-variant/20 overflow-hidden rounded-2xl border border-outline-variant/20">
+<div class="bg-surface py-12 md:py-16 flex flex-col items-center justify-center group transition-colors hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 transition-transform group-hover:-translate-y-2" data-icon="terminal">terminal</span>
+<span class="font-headline text-xs md:text-sm tracking-widest uppercase font-bold text-on-surface text-center px-2">Tailwind CSS</span>
+</div>
+<div class="bg-surface py-12 md:py-16 flex flex-col items-center justify-center group transition-colors hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 transition-transform group-hover:-translate-y-2" data-icon="layers">layers</span>
+<span class="font-headline text-xs md:text-sm tracking-widest uppercase font-bold text-on-surface text-center px-2">React Engine</span>
+</div>
+<div class="bg-surface py-12 md:py-16 flex flex-col items-center justify-center group transition-colors hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 transition-transform group-hover:-translate-y-2" data-icon="token">token</span>
+<span class="font-headline text-xs md:text-sm tracking-widest uppercase font-bold text-on-surface text-center px-2">Design Systems</span>
+</div>
+<div class="bg-surface py-12 md:py-16 flex flex-col items-center justify-center group transition-colors hover:bg-surface-container-high">
+<span class="material-symbols-outlined text-4xl text-primary mb-6 transition-transform group-hover:-translate-y-2" data-icon="bolt">bolt</span>
+<span class="font-headline text-xs md:text-sm tracking-widest uppercase font-bold text-on-surface text-center px-2">Framer Motion</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-32 px-6 md:px-12 max-w-4xl mx-auto relative z-10" id="contact">
+<div class="p-8 md:p-20 rounded-[2rem] glass-card bg-surface-container-high/40 transition-all duration-500" id="contact-container">
+<div class="text-center mb-16">
+<h2 class="font-headline text-4xl md:text-5xl font-extrabold tracking-tighter text-on-surface mb-4">START A PROJECT</h2>
+<p class="text-on-surface-variant font-light">Have an idea? Let's discuss how we can bring it to life.</p>
+</div>
+<div class="success-message text-center py-12">
+<span class="material-symbols-outlined text-6xl text-primary mb-6" data-icon="check_circle">check_circle</span>
+<h3 class="font-headline text-2xl font-bold text-on-surface mb-4">Message Received!</h3>
+<p class="text-on-surface-variant mb-8">Thank you for reaching out. I'll get back to you within 24 hours.</p>
+<button class="px-8 py-4 rounded-full border border-outline-variant text-on-surface font-headline font-bold uppercase tracking-widest hover:bg-surface-container-high transition-all" onclick="document.getElementById('contact-container').classList.remove('form-submitted')">Send Another</button>
+</div>
+<form class="space-y-12" id="portfolio-contact-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="relative group">
+<label class="block font-label text-[10px] font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-2 transition-colors group-focus-within:text-primary">Your Name</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-4 px-0 text-on-surface focus:outline-none focus:border-primary transition-all placeholder:text-surface-bright/50" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="relative group">
+<label class="block font-label text-[10px] font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-2 transition-colors group-focus-within:text-primary">Email Address</label>
+<input class="w-full bg-transparent border-b border-outline-variant py-4 px-0 text-on-surface focus:outline-none focus:border-primary transition-all placeholder:text-surface-bright/50" placeholder="john@example.com" required="" type="email"/>
+</div>
+</div>
+<div class="relative group">
+<label class="block font-label text-[10px] font-bold tracking-[0.2em] uppercase text-on-surface-variant mb-2 transition-colors group-focus-within:text-primary">Project Narrative</label>
+<textarea class="w-full bg-transparent border-b border-outline-variant py-4 px-0 text-on-surface focus:outline-none focus:border-primary transition-all placeholder:text-surface-bright/50 resize-none" placeholder="Tell me about your vision..." required="" rows="4"></textarea>
+</div>
+<div class="flex justify-center pt-8">
+<button class="w-full md:w-auto px-16 py-6 rounded-full bg-primary text-on-primary font-headline font-black uppercase tracking-[0.2em] hover:shadow-[0_0_50px_-10px_rgba(173,198,255,0.6)] transition-all duration-300 active:scale-95" type="submit">
+                        SEND MESSAGE
+                    </button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-neutral-950 w-full py-16 px-6 md:px-12 border-t border-neutral-800/30">
+<div class="max-w-screen-2xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 w-full">
+<div class="flex flex-col items-center md:items-start gap-4">
+<a class="text-lg font-black text-neutral-200 uppercase font-headline" href="#hero">CURATOR</a>
+<span class="font-manrope text-[10px] tracking-widest uppercase text-neutral-500">© 2024 THE LUMINESCENT CURATOR</span>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-manrope text-xs tracking-widest uppercase text-neutral-500 hover:text-blue-400 transition-colors" href="#hero">Home</a>
+<a class="font-manrope text-xs tracking-widest uppercase text-neutral-500 hover:text-blue-400 transition-colors" href="#projects">Projects</a>
+<a class="font-manrope text-xs tracking-widest uppercase text-neutral-500 hover:text-blue-400 transition-colors" href="#about">About</a>
+<a class="font-manrope text-xs tracking-widest uppercase text-neutral-500 hover:text-blue-400 transition-colors" href="#contact">Contact</a>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-manrope text-[10px] tracking-widest uppercase text-neutral-400">Available for new opportunities</span>
+</div>
+</div>
+</footer>
+<script>
+    // Theme Toggle Logic
+    const themeToggle = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+
+    // Check for saved theme
+    if (localStorage.getItem('theme') === 'light') {
+        htmlElement.classList.remove('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+        htmlElement.classList.toggle('dark');
+        const theme = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('theme', theme);
+    });
+
+    // Contact Form Logic
+    const contactForm = document.getElementById('portfolio-contact-form');
+    const contactContainer = document.getElementById('contact-container');
+
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Basic Validation is handled by browser 'required' attribute
+        // Here we simulate successful submission
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'SENDING...';
+
+        setTimeout(() => {
+            contactContainer.classList.add('form-submitted');
+            contactForm.reset();
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = 'SEND MESSAGE';
+            
+            // Scroll to center of success message if needed
+            contactContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 1200);
+    });
+
+    // Active Navigation Link Highlighting on Scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+    function highlightNav() {
+        let scrollY = window.pageYOffset;
+        
+        sections.forEach(current => {
+            const sectionHeight = current.offsetHeight;
+            const sectionTop = current.offsetTop - 100;
+            const sectionId = current.getAttribute('id');
+            
+            if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('text-blue-400', 'font-bold', 'border-b', 'border-blue-500/50', 'pb-1');
+                    link.classList.add('text-neutral-400');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('text-blue-400', 'font-bold', 'border-b', 'border-blue-500/50', 'pb-1');
+                        link.classList.remove('text-neutral-400');
+                    }
+                });
+            }
+        });
+    }
+
+    window.addEventListener('scroll', highlightNav);
+</script>
+</body></html>
